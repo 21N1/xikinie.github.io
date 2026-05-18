@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waiting for the Stars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stage" aria-hidden="true">
+      <div class="stars stars-a"></div>
+      <div class="stars stars-b"></div>
+      <div class="rose-window"></div>
+      <div class="botanical botanical-left"></div>
+      <div class="botanical botanical-right"></div>
+      <div class="reins reins-top"></div>
+      <div class="reins reins-bottom"></div>
+      <div class="animal-sigil animal-left">DEER</div>
+      <div class="animal-sigil animal-right">WING</div>
+    </div>
+
+    <main class="app-shell">
+      <header class="hero-panel glass-panel">
+        <div>
+          <p class="eyebrow">Celestial Ledger</p>
+          <h1>Waiting for the Stars</h1>
+        </div>
+        <p class="hero-copy">
+          把每一项待办变成星图中的能力点。人物、头像、六维与仪式任务都保存在这台浏览器里。
+        </p>
+      </header>
+
+      <section class="layout-grid">
+        <aside class="left-column">
+          <section class="glass-panel character-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Persona</p>
+                <h2>人物档案</h2>
+              </div>
+              <button class="icon-button" id="addCharacterBtn" type="button" title="添加人物">+</button>
+            </div>
+
+            <div class="character-list" id="characterList"></div>
+
+            <div class="portrait-frame">
+              <img id="portraitPreview" alt="当前人物头像" />
+              <label class="upload-button" for="avatarInput">上传头像</label>
+              <input id="avatarInput" type="file" accept="image/*" />
+            </div>
+
+            <label class="field-label" for="characterName">人物名称</label>
+            <input class="text-input" id="characterName" type="text" maxlength="28" />
+
+            <label class="field-label" for="characterNote">人物箴言</label>
+            <textarea class="text-input note-input" id="characterNote" maxlength="140"></textarea>
+
+            <button class="danger-button" id="deleteCharacterBtn" type="button">删除当前人物</button>
+          </section>
+
+          <section class="glass-panel music-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Hymn</p>
+                <h2>背景音乐</h2>
+              </div>
+            </div>
+            <iframe
+              class="music-frame"
+              title="网易云音乐播放器"
+              src="https://music.163.com/outchain/player?type=2&id=1428010716&auto=0&height=66"
+              width="100%"
+              height="86"
+              frameborder="no"
+              loading="lazy"
+            ></iframe>
+            <a
+              class="music-link"
+              href="https://music.163.com/song?id=1428010716&uct2=U2FsdGVkX18EKlUneS7jNEmqO4WFmVWcN2sym3wtEzQ="
+              target="_blank"
+              rel="noreferrer"
+            >
+              在网易云打开
+            </a>
+          </section>
+        </aside>
+
+        <section class="right-column">
+          <section class="glass-panel chart-panel">
+            <div class="section-heading wide-heading">
+              <div>
+                <p class="eyebrow">Astral Six</p>
+                <h2>六维星图</h2>
+              </div>
+              <div class="page-actions">
+                <button class="small-button" id="addChartBtn" type="button">新星图</button>
+                <button class="small-button ghost" id="deleteChartBtn" type="button">删除星图</button>
+              </div>
+            </div>
+
+            <div class="chart-tabs" id="chartTabs"></div>
+
+            <div class="chart-workspace">
+              <div class="canvas-wrap">
+                <canvas id="radarCanvas" width="520" height="520" aria-label="六维雷达图"></canvas>
+              </div>
+
+              <form class="stats-editor" id="statsEditor"></form>
+            </div>
+          </section>
+
+          <section class="glass-panel todo-panel">
+            <div class="section-heading wide-heading">
+              <div>
+                <p class="eyebrow">Rites</p>
+                <h2>待办仪式</h2>
+              </div>
+            </div>
+
+            <form class="todo-form" id="todoForm">
+              <input class="text-input" id="todoTitle" type="text" placeholder="写下一件要完成的事" required />
+              <select class="text-input" id="todoCharacter"></select>
+              <select class="text-input" id="todoChart"></select>
+              <select class="text-input" id="todoStat"></select>
+              <select class="text-input" id="todoDifficulty">
+                <option value="low">低难度 +1</option>
+                <option value="medium">中难度 +2</option>
+                <option value="high">高难度 +5</option>
+                <option value="extreme">超高难度 +20</option>
+              </select>
+              <button class="primary-button" type="submit">加入待办</button>
+            </form>
+
+            <div class="todo-list" id="todoList"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
